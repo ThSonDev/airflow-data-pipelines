@@ -72,7 +72,7 @@ services:
       start_period: 30s
     restart: no
 
-  # restart: on-failure because the scheduler once crashed at startup (libpq error) and a restart fixed it
+  # No auto restart, so nothing starts on its own; if a service exits at startup, run `docker compose up -d` again.
   airflow-apiserver:
     <<: *airflow-common
     command: api-server
@@ -85,7 +85,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 60s
-    restart: on-failure
+    restart: no
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -100,7 +100,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 60s
-    restart: on-failure
+    restart: no
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -115,7 +115,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 60s
-    restart: on-failure
+    restart: no
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -139,7 +139,7 @@ services:
       PYTORCH_CUDA_ALLOC_CONF: "max_split_size_mb:128"
       NVIDIA_VISIBLE_DEVICES: all
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
-    restart: on-failure
+    restart: no
     depends_on:
       <<: *airflow-common-depends-on
       airflow-apiserver:
@@ -156,7 +156,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 60s
-    restart: on-failure
+    restart: no
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:

@@ -22,10 +22,10 @@ with DAG(
         dag_id="absa_streaming_lifecycle_demo",
         default_args=default_args,
         description="Orchestrate Kafka–Spark–PostgreSQL streaming lifecycle (1-Hour Demo)",
-        schedule=timedelta(hours=1),
+        schedule=None,  # manual trigger only
         start_date=datetime(2025, 1, 1),
         catchup=False,
-        dagrun_timeout=timedelta(minutes=55),  # must stay below the 1h schedule
+        dagrun_timeout=timedelta(minutes=55),  # ends a stuck run
         tags=["absa", "streaming", "kafka", "spark"],
 ) as dag:
 
